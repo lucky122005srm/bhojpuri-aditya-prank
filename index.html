@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhojpuri Aditya - Dont Touch!</title>
+    <style>
+        /* CSS for styling the website */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+            text-align: center;
+            
+            /* --- NEW BACKGROUND CODE --- */
+            background-color: #ffffff; /* White background */
+            background-image: url('tripatihub_logo.png'); /* Use the logo as background */
+            background-size: cover; /* Cover the entire area */
+            background-position: center;
+            background-repeat: no-repeat;
+            /* --- END NEW BACKGROUND CODE --- */
+        }
+
+        /* Styling for the main header (added a background for readability over the logo) */
+        h1 {
+            color: #ffffff; /* White text for contrast */
+            background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black box */
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        /* Styling for the game button */
+        #startButton {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            background-color: #ff4500; /* Orange-Red button color */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+            transition: background-color 0.3s ease;
+        }
+
+        #startButton:hover {
+            background-color: #cc3700;
+        }
+
+        /* Container for the game part, initially hidden */
+        #gameArea {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        /* Styling for the instruction text */
+        #instructionText {
+            /* --- NEW TEXT AND STYLING --- */
+            font-size: 2.5em; /* Larger, more forceful text */
+            color: #ff4500; /* Matching orange color */
+            background-color: rgba(255, 255, 255, 0.9); /* White background for visibility */
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            /* --- END NEW TEXT AND STYLING --- */
+            margin-bottom: 20px;
+        }
+
+        /* Styling for the ball/photo structure */
+        #adityaBall {
+            width: 150px; /* Size of the ball */
+            height: 150px;
+            border-radius: 50%; /* Makes it a circle */
+            background-color: #ffebcd; /* Light background for the ball */
+            box-shadow: 0 0 20px 10px rgba(255, 69, 0, 0.7); /* Orange glow effect */
+            cursor: pointer;
+            position: absolute; /* Allows movement */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* Centers it initially */
+            transition: all 0.5s ease-out; /* Smooth movement transition */
+            background-size: cover; /* Ensures photo covers the circle */
+            background-position: center;
+            background-image: url('aditya.png'); /* Your friend's photo */
+            border: 5px solid #000000; /* Black border */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome to the Bhojpuri Aditya Website!</h1>
+
+    <button id="startButton">Play Game</button>
+
+    <div id="gameArea">
+        <p id="instructionText">Dont touch</p>
+        
+        <div id="adityaBall"></div>
+    </div>
+
+    <audio id="bhojpuriSound" src="bhojpuri.mp3" preload="auto"></audio>
+
+    <script>
+        /* JavaScript for interactivity */
+        const startButton = document.getElementById('startButton');
+        const gameArea = document.getElementById('gameArea');
+        const adityaBall = document.getElementById('adityaBall');
+        const bhojpuriSound = document.getElementById('bhojpuriSound');
+
+        // 1. Handle the "Play Game" button click
+        startButton.addEventListener('click', () => {
+            startButton.style.display = 'none'; // Hide the button
+            gameArea.style.display = 'flex'; // Show the game area
+        });
+
+        // 2. Handle the photo/ball touch (click)
+        adityaBall.addEventListener('click', () => {
+            // Play the sound
+            bhojpuriSound.currentTime = 0; 
+            bhojpuriSound.play();
+
+            // Move the ball to a random new position
+            moveBallRandomly();
+        });
+
+        // Function to move the ball to a random spot on the screen
+        function moveBallRandomly() {
+            // Get screen dimensions to keep the ball within bounds
+            // Subtracting the ball's size to ensure it stays fully on screen
+            const maxX = window.innerWidth - adityaBall.offsetWidth;
+            const maxY = window.innerHeight - adityaBall.offsetHeight;
+
+            // Generate random coordinates
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+
+            // Apply the new position using the 'translate' transform
+            adityaBall.style.transform = `translate(${newX}px, ${newY}px)`;
+        }
+    </script>
+</body>
+</html>
